@@ -3,7 +3,6 @@ footer{
     display: flex;
     flex-flow: column;
     padding: 20px;
-    background-color: var(--secondary);
     width: 80%;
     margin: 0 auto;
     align-items: center;
@@ -19,6 +18,8 @@ z-index: 0;
 .social-icons {
   display: flex;
   gap: 12px;
+      align-items: center;
+
 }
 
 .lists-foot{

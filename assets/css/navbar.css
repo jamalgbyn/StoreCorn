@@ -39,6 +39,7 @@ z-index: 10;
   background-color: #212121ad;
   backdrop-filter: blur(10px);
      padding: 5px;
+     
 }
 .listCart::after{
 }

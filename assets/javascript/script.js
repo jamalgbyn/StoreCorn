@@ -7,29 +7,20 @@
 
 
 
-
+// main java
 let ordersClass = document.querySelector(".orders");
 let MainProducts = document.querySelector(".main-products")
 let ButtonRemove = document.querySelector(".delete-order");
+let htmlCart = document.querySelector(".hero-cart");
+let elementTotal = document.querySelector(".price");
 let main = document.querySelector("main");
 let numbeRofProductElement = document.querySelector(".number-of-product");
-
+let cart = JSON.parse(localStorage.getItem("qqq"));
+let total = JSON.parse(localStorage.getItem("total1")) || 0;
 let actionStatus = document.createElement("div");
 actionStatus.style.animationPlayState =  "running";
-function OnactionStatus(text,color="hwb(110 7% 15% / 0.603)"){
-  actionStatus.classList.add("action-status");
-  main.append(actionStatus);
-  actionStatus.textContent = text;
-  actionStatus.style.backgroundColor = color;
-  actionStatus.onanimationend = function (){
-    actionStatus.classList.remove("action-status");
-    main.removeChild(actionStatus);
-  }
-}
 
-// logic for cart
-let cart = JSON.parse(localStorage.getItem("qqq")) || [];
-let total = JSON.parse(localStorage.getItem("total1")) || 0;
+
 let products =[
   {
     imgProduct: "url('https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=800')",
@@ -104,24 +95,47 @@ let products =[
 ];
 
 
-let htmlCart = document.querySelector(".hero-cart");
-let elementTotal = document.querySelector(".price");
+
+
+
+
+
+
+
+
+function OnactionStatus(text,color="hwb(110 7% 15% / 0.603)"){
+  actionStatus.classList.add("action-status");
+  main.append(actionStatus);
+  actionStatus.textContent = text;
+  actionStatus.style.backgroundColor = color;
+  actionStatus.onanimationend = function (){
+    actionStatus.classList.remove("action-status");
+    main.removeChild(actionStatus);
+  }
+}
+
+// logic for cart
 function displayNumberOfCart() {
   let orders = 0;
   if (cart.length != 0) {
     for (let i = 0; i < cart.length; i++) {
-
+      
       orders += cart[i].orderCount;
-
+      
     }
   }
   numbeRofProductElement.innerHTML = `${orders}`;
 }
+
+
+
+
+
 function displayCart() {
   if (cart.length > 0)  {
     for (let i = 0; i < cart.length; i++) {
-elementTotal.textContent = `${total}$`;
       Product(cart[i].img, cart[i].name, cart[i].details, cart[i].price, i);
+      elementTotal.textContent = `${total}$`;
  
     }
 
@@ -186,28 +200,54 @@ deleteOrder.innerHTML = `
 `;
 addProduct.append(deleteOrder);
 
+
+
+
+
+
+
+
+
+
 function RemoveOrder() {
-  
-total -= cart[i].orderCount * cart[i].price;
-       localStorage.setItem("total1", JSON.stringify(total));
-    cart[i].orderCount=0;
-    displayNumberOfCart();
+  let index4 = cart.indexOf(cart)
+  console.log(i);
+  ordersClass.removeChild(Aorder);
+  const removedOrder = cart[i];
+  for(let ii=0 ; ii<cart.length;ii++){
+console.log(ii);
+if(cart[ii].name === NameProduct ){
 
-ordersClass.removeChild(Aorder);
-      cart.splice(i,1);
-      elementTotal.textContent = `${total}$`;
+  total -= removedOrder.orderCount * removedOrder.price;
+  cart.splice(ii, 1);
+  // total -= cart[i].orderCount * cart[i].price;
+  // cart.splice(i,1);
+  displayNumberOfCart();
+  localStorage.setItem("qqq", JSON.stringify(cart));
+  localStorage.setItem("total1", JSON.stringify(total));
+  ordersClass.innerHTML = "";
+  displayCart();
+}
+}
 
-    localStorage.setItem("qqq", JSON.stringify(cart));
+
+elementTotal.textContent = `${total}$`;
 
 }
 
   deleteOrder.onclick = function () {
-    OnactionStatus("تم ازاله المنتج من السلة بنجاح","hwb(110 7% 15% / 0.603);");
     RemoveOrder();
-        displayNumberOfCart();
-        
+    displayNumberOfCart();
+    
+    if(length.cart==0){
+      displayCart();
+      
+    }
+    OnactionStatus("تم ازاله المنتج من السلة بنجاح");
 
   };
+
+
 
 let bottomIncrementDecrement = document.createElement("button");
   bottomIncrementDecrement.setAttribute("class", "bottom-increment-decrement");
@@ -271,6 +311,12 @@ elementTotal.textContent = `${total}$`;
 }
 
 
+
+
+
+
+
+//logic for display page products
 function displayProduct() {
   if (products.length != 0) {
     for (let i = 0; i < products.length; i++) {
@@ -318,8 +364,8 @@ for(let j=0;j<cart.length;j++){
     cart[j].orderCount+=1;
     total += cart[j].price;
      localStorage.setItem("total1", JSON.stringify(total));
-
-  localStorage.setItem("qqq", JSON.stringify(cart));
+     
+     localStorage.setItem("qqq", JSON.stringify(cart));
    
 
   break;
@@ -331,17 +377,20 @@ for(let j=0;j<cart.length;j++){
 
 if(add){
   toCart = {
-       img: products[i].imgProduct,
-       name: products[i].NameProduct,
-       details: products[i].details,
-       price: products[i].priceProduct,
-       orderCount:0,
-       
-     }
+    img: products[i].imgProduct,
+    name: products[i].NameProduct,
+    details: products[i].details,
+    price: products[i].priceProduct,
+    orderCount:1,
+    id: cart.length,
+    
+  }
+  total += toCart.price;
+   localStorage.setItem("total1", JSON.stringify(total));
      
-     cart.push(toCart);
-     localStorage.setItem("qqq", JSON.stringify(cart)); 
-     add=false; 
+   cart.push(toCart);
+   localStorage.setItem("qqq", JSON.stringify(cart)); 
+   add=false; 
 }
 
 
@@ -351,9 +400,13 @@ if(add){
        name: products[i].NameProduct,
        details: products[i].details,
        price: products[i].priceProduct,
-       orderCount:0,
-       
-     }
+       orderCount:1,
+           id: cart.length,
+
+      }
+      total += toCart.price;
+       localStorage.setItem("total1", JSON.stringify(total));
+         
      
      cart.push(toCart);
      localStorage.setItem("qqq", JSON.stringify(cart));
@@ -377,6 +430,10 @@ displayNumberOfCart();
 console.log("test");
 let t = document.querySelector(".logo");
 
+
+
+
+//main javascript
 if (htmlCart) {
   if(cart.length==0){
         OnactionStatus("السلة فارغه","hwb(110 7% 15% / 0.603);");
@@ -392,4 +449,6 @@ if (htmlCart) {
 if (MainProducts) {
   displayProduct();
 }
+
+
 
