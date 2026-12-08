@@ -1,5 +1,5 @@
 
-import {saveData,opTotal,cart,products} from "./data.js";
+import {saveData,    getTotalPriceCart,cart,products} from "./data.js";
 
 import {actionStatus,MainProducts} from "./elements.js";
 import {OnactionStatus, displayNumberOfCart} from "./ui.js";
@@ -51,7 +51,7 @@ for(let j=0;j<cart.length;j++){
   if(products[i].NameProduct==cart[j].name){
      add = false;
     cart[j].orderCount+=1;
-    opTotal('+',cart[j].price);     
+    getTotalPriceCart();
 saveData("cart");
    
 
@@ -68,12 +68,15 @@ if(add){
     name: products[i].NameProduct,
     details: products[i].details,
     price: products[i].priceProduct,
+            totalPrice:price,
+
     orderCount:1,
-    id: cart.length,
+    id:products[i].id,
     
   }
 
-  opTotal('+',toCart.price);
+     getTotalPriceCart();
+
      
    cart.push(toCart);
  saveData("cart");
@@ -88,11 +91,13 @@ if(add){
        name: products[i].NameProduct,
        details: products[i].details,
        price: products[i].priceProduct,
+        totalPrice:price,
        orderCount:1,
-           id: cart.length,
+         id: products[i].id,
 
       }
-            opTotal('+',toCart.price);
+          getTotalPriceCart();
+
 
      
      cart.push(toCart);

@@ -1,18 +1,17 @@
 
-import {saveData,opTotal,cart,products} from "./data.js";
+import {saveData,getTotalPriceCart,cart} from "./data.js";
 import {OnactionStatus, displayNumberOfCart} from "./ui.js";
 import {htmlCart,ordersClass,elementTotal} from "./elements.js";
 
 export function displayCart() {
   if (cart.length > 0)  {
-    for (let i = 0; i < cart.length; i++) {
-      Product(cart[i].img, cart[i].name, cart[i].details, cart[i].price, i);
-      elementTotal.textContent = `${opTotal('g')}$`;
- 
-    }
+    for (let i = 0; i < cart.length; i++)
+       {
+      Product(cart[i].img, cart[i].name, cart[i].details, cart[i].price, i,cart[i].id);
+      elementTotal.innerHTML = `${getTotalPriceCart()}$`;
+      }
 
-  }
-  else {
+  } else {
     htmlCart.innerHTML = `
       <div class="cart-empty ">
       <p>نعتذر سلتك فارغه حاليا تصفح المنتجات لتعبئتها</p>
@@ -25,12 +24,8 @@ export function displayCart() {
       `;
   }
 }
+export function Product(img, NameProduct, detailsProduct, productPrice, index,id) {
 
-export function Product(img, NameProduct, detailsProduct, productPrice, i) {
-  let totalPrice;
-  if (cart[i].orderCount >= 0 && productPrice >= 0) {
-    totalPrice = cart[i].orderCount * productPrice;
-  }
   //add order
   let Aorder = document.createElement("div");
   Aorder.setAttribute("class", "order")
@@ -72,108 +67,41 @@ deleteOrder.innerHTML = `
 `;
 addProduct.append(deleteOrder);
 
-
-
-
-
-
-
-
-
-
-function RemoveOrder() {
-  let index4 = cart.indexOf(cart);
-  console.log(i);
-  ordersClass.removeChild(Aorder);
-  let removedOrder = cart[i];
-  for(let ii=0 ; ii<cart.length;ii++){
-console.log(ii);
-if(cart[ii].name === NameProduct ){
-  
-  opTotal('-',(cart[i].orderCount * cart[i].price));
-
-  cart.splice(ii, 1);
-  // total -= cart[i].orderCount * cart[i].price;
-  // cart.splice(i,1);
-  displayNumberOfCart();
-saveData("cart");
-  ordersClass.innerHTML = "";
-  displayCart();
-}
-}
-
-
-elementTotal.textContent = `${opTotal('g')}$`;
-
-}
-
-  deleteOrder.onclick = function () {
-    RemoveOrder();
-    displayNumberOfCart();
-    
-    if(length.cart==0){
-      displayCart();
-      
-    }
+deleteOrder.onclick = function () {
+  RemoveOrder(id);
     OnactionStatus("تم ازاله المنتج من السلة بنجاح");
-
+    
   };
-
-
-
-let bottomIncrementDecrement = document.createElement("button");
+  
+  let bottomIncrementDecrement = document.createElement("button");
   bottomIncrementDecrement.setAttribute("class", "bottom-increment-decrement");
   bottomIncrementDecrement.textContent = "-";
   bottomIncrementDecrement.onclick = function () {
-    if (cart[i].orderCount > 0 && productPrice >= 0) {
-      cart[i].orderCount -= 1;
-      totalPrice = cart[i].orderCount * productPrice;
-      if (opTotal('g') > 0) {
-        opTotal('-',productPrice) ;
-
-      }
-      elementTotal.textContent = `${opTotal('g')}$`;
-      CountProduct.textContent = `${cart[i].orderCount}`;
-      priceProduct.textContent = `${totalPrice}$`;
-
-    } if (cart[i].orderCount <= 0) {
-
-      
-    RemoveOrder();
-    
-    }
-saveData("cart");
-        displayNumberOfCart();
-
+    incrementDecremant('-',index,CountProduct,priceProduct);
   };
   addProduct.append(bottomIncrementDecrement);
-
+  
   let CountProduct = document.createElement("div");
-  CountProduct.textContent = `${cart[i].orderCount}`;
+  CountProduct.setAttribute("class","countOrder");
+  CountProduct.textContent = `${cart[index].orderCount}`;
   addProduct.append(CountProduct);
-
+  
   let bottomIncrementDecrement1 = document.createElement("button");
   bottomIncrementDecrement1.textContent = "+";
   bottomIncrementDecrement1.setAttribute("class", "bottom-increment-decrement");
-  bottomIncrementDecrement1.onclick = function () {
-    cart[i].orderCount +=1;
-    totalPrice = cart[i].orderCount * productPrice;
-        opTotal('+',productPrice) ;
 
-    elementTotal.textContent = `${opTotal('g')}$`;
-    CountProduct.textContent = `${cart[i].orderCount}`;
-    priceProduct.textContent = `${totalPrice}$`;
-saveData("cart");
-displayNumberOfCart();
-elementTotal.textContent = `${opTotal('g')}$`;
+  bottomIncrementDecrement1.onclick = function () {
+ 
+   incrementDecremant('+',index,CountProduct,priceProduct); 
 
   };
+
   addProduct.append(bottomIncrementDecrement1);
 
   let priceProduct = document.createElement("div");
   priceProduct.setAttribute("class", "price-product");
   addProduct.append(priceProduct);
-  priceProduct.textContent = `${totalPrice}$`;
+  priceProduct.textContent = `${cart[index].totalPrice}$`;
         displayNumberOfCart();
 
 
@@ -181,3 +109,45 @@ elementTotal.textContent = `${opTotal('g')}$`;
 }
 
 
+
+function RemoveOrder(id) {
+  
+  for(let index =0; index < cart.length; index++)
+    {
+    if(cart[index].id===id)
+      {
+cart.splice(index,1);
+break;
+}
+}
+displayNumberOfCart();
+ordersClass.innerHTML = "";
+displayCart();
+saveData("cart");
+}
+
+// if count order is 0 remove if remove  is remove his price?
+//if count order !==0 && count order >0 ++ordeCount or increment 
+function incrementDecremant(op,i,elementCountProduct,elementPriceProduct){
+
+ 
+  if(op==='+'){
+   cart[i].orderCount +=1;
+   cart[i].totalPrice = cart[i].orderCount * cart[i].price;
+  } else if(op==='-'){
+   if(cart[i].orderCount >0){
+   cart[i].orderCount -=1;
+       cart[i].totalPrice = cart[i].orderCount * cart[i].price;
+   } else {
+    RemoveOrder(cart[i].id);
+    return 0;
+   }
+  }
+
+elementTotal.textContent = `${getTotalPriceCart()}$`;
+    
+elementCountProduct.textContent = `${cart[i].orderCount}`;
+      elementPriceProduct.textContent = `${cart[i].totalPrice}$`;
+            displayNumberOfCart();
+ saveData('cart');
+  }
