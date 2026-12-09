@@ -82,7 +82,7 @@ export let  products =[
 ];
 
 export let total = JSON.parse(localStorage.getItem("total1")) || 0;
-export let cart = JSON.parse(localStorage.getItem("qqq"));
+export let cart = JSON.parse(localStorage.getItem("qqq")) || [];
 
 
 

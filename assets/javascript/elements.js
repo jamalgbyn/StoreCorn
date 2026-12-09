@@ -1,5 +1,5 @@
 //main tag in all pages
-export let main = document.querySelector("main");
+export const main = document.querySelector("main");
 
 // for cart page
 export const ButtonRemove = document.querySelector(".delete-order");
