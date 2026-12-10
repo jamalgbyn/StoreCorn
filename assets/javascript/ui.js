@@ -1,9 +1,9 @@
 
 import { actionStatus,main,numbeRofProductElement } from "./elements.js";
-import {saveData,opTotal,cart,products} from "./data.js";
+import {saveData,getTotalPriceCart,cart,products} from "./data.js";
 
 
-   export function OnactionStatus(text,color="hwb(110 7% 15% / 0.603)"){
+   export function OnactionStatus(text="test actionStatus",color="hwb(110 7% 15% / 0.603)"){
   actionStatus.classList.add("action-status");
   main.append(actionStatus);
   actionStatus.textContent = text;
